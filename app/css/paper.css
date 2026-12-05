@@ -1,0 +1,154 @@
+/* Feuille de papier : tout ce qui sert à afficher une fiche.
+   Ce fichier est aussi embarqué tel quel dans les exports HTML. */
+
+#pages {
+  --ink: #111;
+  --accent: #111;      /* graphiques et dessins */
+  --rule: #6a6a6a;     /* lignes et carreaux */
+  --margin: #1c1c1c;   /* marge gauche, haut et bas */
+  --lh: 30px;          /* hauteur d'une ligne */
+  --lines: 32;         /* lignes par page */
+  --top: 90px;         /* marge du haut */
+  --ml: 98px;          /* marge de gauche */
+  --mr: 30px;
+  --fs: 16px;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  counter-reset: pg;
+}
+#pages.tone-nb { --ink: #111; --accent: #111; }
+#pages.tone-nb .obj[data-type="img"] img { filter: grayscale(1) contrast(1.08); }
+#pages.font-serif { --font: Cambria, Georgia, "Times New Roman", serif; --fs: 16.5px; }
+#pages.font-script { --font: "Segoe Print", "Ink Free", "Bradley Hand", "Comic Sans MS", cursive; --fs: 14.5px; }
+#pages.paper-carreaux { --lh: 38px; --lines: 25; --top: 95px; --ml: 95px; --fs: 17px; }
+#pages.paper-carreaux.font-script { --fs: 15.5px; }
+#pages.paper-seyes { --ml: 90px; }
+
+.page, .page * { box-sizing: border-box; }
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: #fff;
+  color: var(--ink);
+  overflow: hidden;
+  counter-increment: pg;
+  font-family: var(--font);
+  font-size: var(--fs);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Marge de gauche */
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--ml);
+  border-left: 1.75px solid var(--margin);
+  pointer-events: none;
+}
+/* Numéro de page */
+.page::after {
+  content: counter(pg);
+  position: absolute;
+  right: var(--mr);
+  bottom: 20px;
+  font: 11px "Segoe UI", system-ui, sans-serif;
+  color: #777;
+  pointer-events: none;
+}
+
+/* Lignes, bornées par les marges du haut et du bas */
+.page .rules {
+  position: absolute;
+  left: 0; right: 0;
+  top: var(--top);
+  height: calc(var(--lh) * var(--lines));
+  pointer-events: none;
+  box-shadow: 0 -1.75px 0 var(--margin), 0 1.75px 0 var(--margin);
+  background-image: linear-gradient(to bottom, transparent calc(var(--lh) - 1.25px), var(--rule) 0);
+  background-size: 100% var(--lh);
+}
+.paper-carreaux .page .rules {
+  background-image:
+    linear-gradient(to bottom, var(--rule) 1.25px, transparent 0),
+    linear-gradient(to right, var(--rule) 1.25px, transparent 0);
+  background-size: 19px 19px;
+}
+.paper-seyes .page .rules {
+  background-image:
+    linear-gradient(to bottom, transparent 28.4px, #2a2a2a 0),
+    linear-gradient(to bottom, transparent 6px, #a3a3a3 0),
+    linear-gradient(to right, #8a8a8a 1.25px, transparent 0);
+  background-size: 100% 30px, 100% 7.5px, 30px 100%;
+}
+.paper-blanc .page .rules { background-image: none; }
+
+/* Zone de texte principale */
+.page .body {
+  position: absolute;
+  left: calc(var(--ml) + 12px);
+  right: var(--mr);
+  top: var(--top);
+  height: calc(var(--lh) * var(--lines));
+  line-height: var(--lh);
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.page .layer { position: absolute; inset: 0; pointer-events: none; }
+.page .layer > .obj { pointer-events: auto; }
+
+.page p, .page h1, .page h2, .page h3, .page ul, .page ol { margin: 0; }
+.page h1 { font-size: 1.5em; font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+.page h2 { font-size: 1.2em; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.page h3 { font-size: 1em; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.page h1, .page h2, .page h3 { line-height: var(--lh); }
+.page ul, .page ol { padding-left: 1.7em; }
+.page mark { background: #d9d9d9; color: inherit; }
+.page a { color: inherit; }
+
+/* Encadrés */
+.page .box { box-shadow: 0 0 0 1.5px var(--ink); padding: 0 8px; margin: 0 2px; }
+.page .box[data-label]:not([data-label=""])::before {
+  content: attr(data-label);
+  display: block;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Tableaux */
+.page table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
+.page table.tbl td { box-shadow: 0 0 0 .5px var(--ink); padding: 0 6px; vertical-align: top; }
+
+/* Formules */
+.page .math { cursor: pointer; white-space: nowrap; }
+.page .math .katex { font-size: 1.1em; }
+.page .obj[data-type="math"] { width: fit-content; }
+.page .obj[data-type="math"] .katex-display { margin: 5px 0; }
+
+/* Objets : dans le texte (.obj) ou libres sur la page (.obj.free) */
+.page .obj { position: relative; display: flow-root; max-width: 100%; }
+.page .body > .obj[data-align="center"] { margin-left: auto; margin-right: auto; }
+.page .body > .obj[data-align="right"] { margin-left: auto; }
+.page .obj.free { position: absolute; margin: 0 !important; max-width: none; }
+
+.page .obj[data-type="img"] img { display: block; width: 100%; height: auto; }
+.page .obj[data-bw] img { filter: grayscale(1) contrast(1.08); }
+
+.page .obj[data-type="text"] { line-height: var(--lh); min-width: 40px; }
+.page .obj[data-type="text"][data-frame] { box-shadow: 0 0 0 1px var(--ink); }
+.page .tb { outline: none; min-height: var(--lh); padding: 0 4px; overflow-wrap: anywhere; }
+
+.page .obj[data-type="graph"] svg, .page .obj[data-type="draw"] svg { display: block; width: 100%; height: 100%; color: var(--accent); background: none; }
+.page .katex { color: inherit; }
+.page .obj[data-type="draw"] { overflow: hidden; }
+
+.page .obj[data-type="file"] {
+  display: flex; align-items: center; gap: 6px;
+  width: fit-content; padding: 0 10px;
+  box-shadow: 0 0 0 1px var(--ink); border-radius: 3px;
+  font-size: .9em;
+}
+.page .obj[data-type="file"] svg { flex: none; }

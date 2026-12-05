@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réplique</title>
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="nodoc">
+<div id="app">
+  <aside id="side">
+    <div class="side-head">
+      <span>Bibliothèque</span>
+      <button class="ib" id="btn-new-folder" title="Nouvelle matière"></button>
+      <button class="ib" id="btn-new-fiche" title="Nouvelle fiche"></button>
+    </div>
+    <input id="filter" type="text" placeholder="Filtrer…" spellcheck="false">
+    <div id="tree"></div>
+    <div class="side-foot">
+      <button class="ib" id="btn-backup" title="Sauvegardes"></button>
+      <button class="ib" id="btn-folder" title="Ouvrir le dossier des données"></button>
+      <span class="grow"></span>
+      <button class="kbd-btn" id="btn-palette" title="Ouvrir une fiche ou lancer une commande">Ctrl K</button>
+    </div>
+    <div id="split"></div>
+  </aside>
+  <main id="main">
+    <header id="top">
+      <button class="ib" id="btn-side" title="Afficher ou masquer la bibliothèque (Ctrl+Maj+B)"></button>
+      <div id="crumbs"></div>
+      <span id="status"></span>
+      <button class="tb-btn" id="btn-paper" title="Papier et écriture"></button>
+      <button class="ib" id="btn-zoom-out" title="Réduire"></button>
+      <button class="tb-btn" id="btn-zoom" title="Ajuster à la largeur">100 %</button>
+      <button class="ib" id="btn-zoom-in" title="Agrandir"></button>
+      <button class="tb-btn" id="btn-export" title="Exporter la fiche"></button>
+    </header>
+    <div id="toolbar"></div>
+    <div id="scroll">
+      <div id="pages" class="paper-lignes font-sans" spellcheck="true" lang="fr"></div>
+      <div id="welcome"></div>
+    </div>
+    <div id="drawbar" hidden></div>
+  </main>
+</div>
+<div id="overlay"></div>
+<div id="toast"></div>
+<input type="file" id="filein" multiple hidden>
+
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/doc.js"></script>
+<script src="js/library.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/math.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

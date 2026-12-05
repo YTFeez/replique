@@ -1,0 +1,9 @@
+# Profils de test et caches du navigateur intégré
+.test/
+
+# Application compilée : relancer build.ps1 après un clone
+dist/
+
+# Fichiers temporaires d'enregistrement
+*.tmp
+*.bak
